@@ -28,7 +28,7 @@ router.get("/my",
 
 router.get("/pg",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   getMyPGComplaints
 );
 
@@ -42,7 +42,7 @@ router.get("/:id",
 
 router.put("/:id",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   updateComplaint
 );
 

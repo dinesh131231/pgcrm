@@ -15,31 +15,31 @@ const router = express.Router();
 
 router.post("/",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   createTenant
 );
 
 router.get("/",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   getMyTenants
 );
 
 router.get("/:id",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   getTenantById
 );
 
 router.put("/:id",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   updateTenant
 );
 
 router.put("/:id/move-out",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   moveTenantOut
 );
 

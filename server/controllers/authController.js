@@ -132,3 +132,13 @@ export const login = async (req, res) => {
     });
   }
 };
+
+export const getMe = (req, res) => {
+  const { _id, name, email, phone, role } = req.user;
+  res.json({ success: true, user: { id: _id, name, email, phone, role } });
+};
+
+export const logout = (req, res) => {
+  res.clearCookie("jwt");
+  res.json({ success: true, message: "Logged out" });
+};

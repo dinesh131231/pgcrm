@@ -17,7 +17,7 @@ const router = express.Router();
 // Create notification
 router.post("/",
   protect,
-  authorize("pg_owner"),
+  authorize("pg_owner","super_admin"),
   createNotification
 );
 

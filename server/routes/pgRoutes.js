@@ -15,31 +15,31 @@ const router = express.Router();
 
 router.post("/",
     protect,
-    authorize("pg_owner"),
+    authorize("pg_owner","super_admin"),
     createPG
 );
 
 router.get("/",
     protect,
-    authorize("pg_owner"),
+    authorize("pg_owner","super_admin"),
     getMyPGs
 );
 
 router.get("/:id",
     protect,
-    authorize("pg_owner"),
+    authorize("pg_owner","super_admin"),
     getPGById
 );
 
 router.put("/:id",
     protect,
-    authorize("pg_owner"),
+    authorize("pg_owner","super_admin"),
     updatePG
 );
 
 router.delete("/:id",
     protect,
-    authorize("pg_owner"),
+    authorize("pg_owner","super_admin"),
     deletePG
 );
 
